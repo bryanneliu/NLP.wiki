@@ -42,3 +42,11 @@ Controls diversity via nucleus sampling: 0.5 means half of all likelihood-weight
 **Controls Diversity via Nucleus Sampling**: Nucleus ([ˈnuːkliəs], 核，中心) sampling is a method for generating diverse and varied outputs from a language model. It achieves this by considering a subset (or nucleus) of the most likely options at each step of text generation.
 
 **0.5 Means Half of All Likelihood-Weighted Options are Considered**: The parameter 0.5 indicates the threshold or probability cutoff for selecting options during nucleus sampling. In this case, it means that only the top 50% (half) of the most likely options, based on their likelihood scores, will be considered at each step of the generation process.]
+
+### Frequency penalty
+How much to penalize new tokens based on their existing frequency in the text so far. Decreases the model's likelihood to repeat the same line verbatim. 
+
+**Explanations**: [
+**Penalize New Tokens Based on Existing Frequency**: This suggests that the model considers the frequency of tokens that have already been generated in the text up to a certain point. New tokens are penalized based on how frequently they have appeared in the text so far.
+
+**Decreases the Model's Likelihood to Repeat the Same Line Verbatim**: By penalizing new tokens based on their existing frequency, the model is discouraged from generating the same words or phrases repeatedly. It helps in reducing verbatim ([vɜːrˈbeɪtɪm], 逐字的) repetition in the generated text, making the output more diverse and coherent ([koʊˈhɪrənt], 连贯的，有条理的).]
