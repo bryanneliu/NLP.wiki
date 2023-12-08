@@ -12,10 +12,10 @@ Requests to the OpenAI models are priced based on the number of tokens used: tha
 Controls randomness. Lowering results in less random completions. As the temperature approaches zero, the model will become deterministic and repetitive.
 
 **Explanations**: 
-["temperature" is a parameter that controls the randomness (the balance between creativity and predictability) of the generated output.
-1. Higher values of temperature allow for more randomness, resulting in diverse and creative completions.
-2. Lower values reduce randomness, make the output more deterministic and focused.
-3. Approaching Zero Makes the Model Deterministic ([dɪˌtɜːrmɪˈnɪstɪk], 不可逆转，不可抗拒的) and Repetitive ([rɪˈpetətɪv], 重复的): As you decrease the temperature to near zero, the model becomes more deterministic. It tends to choose the most likely option consistently, leading to more repetitive and predictable output.]
+_["temperature" is a parameter that controls the randomness (the balance between creativity and predictability) of the generated output._
+_1. Higher values of temperature allow for more randomness, resulting in diverse and creative completions._
+_2. Lower values reduce randomness, make the output more deterministic and focused._
+_3. Approaching Zero Makes the Model Deterministic ([dɪˌtɜːrmɪˈnɪstɪk], 不可逆转，不可抗拒的) and Repetitive ([rɪˈpetətɪv], 重复的): As you decrease the temperature to near zero, the model becomes more deterministic. It tends to choose the most likely option consistently, leading to more repetitive and predictable output.]_
 
 ### Maximum length
 The maximum number of tokens to generate shared between the prompt and completion. One token is roughly 4 characters for standard English text.
