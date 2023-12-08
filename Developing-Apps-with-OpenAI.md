@@ -49,4 +49,6 @@ How much to penalize new tokens based on their existing frequency in the text so
 **Explanations**: [
 **Penalize New Tokens Based on Existing Frequency**: This suggests that the model considers the frequency of tokens that have already been generated in the text up to a certain point. New tokens are penalized based on how frequently they have appeared in the text so far.
 
-**Decreases the Model's Likelihood to Repeat the Same Line Verbatim**: By penalizing new tokens based on their existing frequency, the model is discouraged from generating the same words or phrases repeatedly. It helps in reducing verbatim ([vɜːrˈbeɪtɪm], 逐字的) repetition in the generated text, making the output more diverse and coherent ([koʊˈhɪrənt], 连贯的，有条理的).]
+**Decreases the Model's Likelihood to Repeat the Same Line Verbatim**: By penalizing new tokens based on their existing frequency, the model is discouraged from generating the same words or phrases repeatedly. It helps in reducing verbatim ([vɜːrˈbeɪtɪm], 逐字的) repetition in the generated text, making the output more diverse and coherent ([koʊˈhɪrənt], 连贯的，有条理的).
+
+Higher penalization would result in less repetition, while lower penalization might allow for more repetition in the generated output.]
