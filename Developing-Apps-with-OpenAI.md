@@ -52,3 +52,9 @@ How much to penalize new tokens based on their existing frequency in the text so
 **Decreases the Model's Likelihood to Repeat the Same Line Verbatim**: By penalizing new tokens based on their existing frequency, the model is discouraged from generating the same words or phrases repeatedly. It helps in reducing verbatim ([vɜːrˈbeɪtɪm], 逐字的) repetition in the generated text, making the output more diverse and coherent ([koʊˈhɪrənt], 连贯的，有条理的).
 
 Higher penalization would result in less repetition, while lower penalization might allow for more repetition in the generated output.]
+
+### Presence penalty
+How much to penalize new tokens based on whether they appear in the text so far. Increase the model's likelihood to talk about new topics.
+
+**Explanations**: [
+Adjusting this parameter allows users to control how much the model penalizes the repetition of tokens, thereby influencing the model's tendency to explore new topics and generate varied content. A higher penalty would steer the model toward generating more diverse text, fostering ([ˈfɑːstərɪŋ] 促进) the exploration of different ideas or subjects.]
