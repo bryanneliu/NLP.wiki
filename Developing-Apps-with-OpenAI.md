@@ -34,3 +34,13 @@ Up to four sequences where the API will stop generating further tokens. The retu
 **Returned Text Excludes the Stop Sequence**: The text returned by the API will not include the specified stop sequence. The stopping mechanism prevents the model from including the sequence itself in the output.
 
 For example, if you set the stop sequences to be ["</s>", "STOP"], and the model encounters either of these sequences during generation, it will stop and the returned text will not include the "</s>" or "STOP" sequences. This helps in creating more controlled and specific outputs.]
+
+### Top P - [0,1]
+Controls diversity via nucleus sampling: 0.5 means half of all likelihood-weighted options are considered.
+
+**Explanations**: [
+**Controls Diversity via Nucleus Sampling**: Nucleus ([ˈnuːkliəs], 核，中心) sampling is a method for generating diverse and varied outputs from a language model. It achieves this by considering a subset (or nucleus) of the most likely options at each step of text generation.
+
+**0.5 Means Half of All Likelihood-Weighted Options are Considered**: The parameter 0.5 indicates the threshold or probability cutoff for selecting options during nucleus sampling. In this case, it means that only the top 50% (half) of the most likely options, based on their likelihood scores, will be considered at each step of the generation process.
+
+]
