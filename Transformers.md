@@ -1,5 +1,6 @@
 # Transformers ToDO List
 * https://aman.ai/primers/ai/transformers/
+* https://lilianweng.github.io/posts/2018-06-24-attention/
 * https://github.com/huggingface/notebooks/tree/main/sagemaker
 * https://github.com/huggingface/transformers/tree/main/examples
 
