@@ -58,3 +58,7 @@ How much to penalize new tokens based on whether they appear in the text so far.
 
 **Explanations**: [
 Adjusting this parameter allows users to control how much the model penalizes the repetition of tokens, thereby influencing the model's tendency to explore new topics and generate varied content. A higher penalty would steer the model toward generating more diverse text, fostering ([ˈfɑːstərɪŋ] 促进) the exploration of different ideas or subjects.]
+
+## OpenAI API and Apps
+https://github.com/openai/openai-python
+
