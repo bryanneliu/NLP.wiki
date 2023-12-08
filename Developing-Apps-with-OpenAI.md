@@ -22,3 +22,15 @@ The maximum number of tokens to generate shared between the prompt and completio
 
 **Explanations**:
 [This limit is shared between the initial prompt and the subsequent completion. Both the provided prompt and the generated text together contribute to this token limit.]
+
+### Stop sequences
+Up to four sequences where the API will stop generating further tokens. The returned text will not contain the stop sequence.
+
+**Explanations**: [
+**Up to Four Sequences**: The API allows you to specify up to four sequences of text that, when encountered during text generation, will signal the model to stop generating further tokens.
+
+**API Stops Generating Further Tokens**: When the language model encounters any of the specified sequences during text generation, it will halt the generation process. This is useful for controlling the length of the generated text.
+
+**Returned Text Excludes the Stop Sequence**: The text returned by the API will not include the specified stop sequence. The stopping mechanism prevents the model from including the sequence itself in the output.
+
+For example, if you set the stop sequences to be ["</s>", "STOP"], and the model encounters either of these sequences during generation, it will stop and the returned text will not include the "</s>" or "STOP" sequences. This helps in creating more controlled and specific outputs.]
