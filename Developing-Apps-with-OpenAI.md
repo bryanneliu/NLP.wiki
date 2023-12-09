@@ -65,7 +65,9 @@ https://github.com/openai/openai-python
 %pip install openai
 %pip install openai --upgrade
 
-`import os
+
+***
+import os
 from openai import OpenAI
 
 chat_completion = client.chat.completions.create(
@@ -90,9 +92,11 @@ chat_completion = client.chat.completions.create(
     model="gpt-3.5-turbo",
 )
 
-print(chat_completion.choices[0].message.content)`
+print(chat_completion.choices[0].message.content)
 
 '''
 Space complexity measures the amount of memory or space required by an algorithm to run. It is an important consideration when analyzing the efficiency and scalability of an algorithm. The space complexity of an algorithm is typically expressed in terms of the amount of additional space or memory the algorithm needs in relation to the size of the input. It helps in determining how much memory resources an algorithm consumes and how this usage may grow as the input size increases. Similar to time complexity, space complexity is often expressed using Big O notation.
 '''
 
+
+***
