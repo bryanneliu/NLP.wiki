@@ -96,3 +96,7 @@ print(chat_completion.choices[0].message.content)
 
 Space complexity measures the amount of memory or space required by an algorithm to run. It is an important consideration when analyzing the efficiency and scalability of an algorithm. The space complexity of an algorithm is typically expressed in terms of the amount of additional space or memory the algorithm needs in relation to the size of the input. It helps in determining how much memory resources an algorithm consumes and how this usage may grow as the input size increases. Similar to time complexity, space complexity is often expressed using Big O notation.
 ***
+The conversation format in the input message allows multiple exchanges to be sent to the model. Note that the API does not store previous messages in its context. The question "what is it" refers to the previous answer and only makes sense if the model has knowledge of this answer. The entire conversation must be sent each time to simulate a chat session.
+
+***Explanations***:
+When using the OpenAI API for chat-based interactions, you need to provide the complete conversation history in each input to ensure that the model has the necessary context for generating meaningful responses in the context of a chat session. The model doesn't inherently ([ɪnˈhɪrəntli] 固有的) retain information about past responses.
