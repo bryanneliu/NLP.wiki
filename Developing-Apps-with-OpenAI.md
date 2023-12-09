@@ -102,3 +102,4 @@ The conversation format in the input message allows multiple exchanges to be sen
 
 ***Explanations***:
 When using the OpenAI API for chat-based interactions, you need to provide the complete conversation history in each input to ensure that the model has the necessary context for generating meaningful responses in the context of a chat session. The model doesn't inherently ([ɪnˈhɪrəntli] 固有的) retain information about past responses.
+***
