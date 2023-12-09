@@ -66,7 +66,7 @@ https://github.com/openai/openai-python
 * %pip install openai --upgrade
 
 ***
-'''import os
+import os
 from openai import OpenAI
 
 client = OpenAI(api_key=contents)
