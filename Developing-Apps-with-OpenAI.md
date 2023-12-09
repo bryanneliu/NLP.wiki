@@ -65,6 +65,10 @@ https://github.com/openai/openai-python
 * %pip install openai
 * %pip install openai --upgrade
 
+### Using ChatGPT and GPT-4
+Both ChatGPT and GPT-4 use the same endpoint: openai.ChatCompletion.
+The GPT 3.5 Turbo and GPT-4 models are optimized for chat sessions.
+
 ***
 ````python
 import os
@@ -103,3 +107,7 @@ The conversation format in the input message allows multiple exchanges to be sen
 ***Explanations***:
 When using the OpenAI API for chat-based interactions, you need to provide the complete conversation history in each input to ensure that the model has the necessary context for generating meaningful responses in the context of a chat session. The model doesn't inherently ([ɪnˈhɪrəntli] 固有的) retain information about past responses.
 ***
+ 
+#### Input Options for the Chat Completion Endpoint
+#### Output Result Format for the Chat Completion Endpoint
+#### From Text Completions to Functions
