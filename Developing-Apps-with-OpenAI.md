@@ -111,6 +111,7 @@ When using the OpenAI API for chat-based interactions, you need to provide the c
  
 #### Input Options for the Chat Completion Endpoint
 #### Output Result Format for the Chat Completion Endpoint
+***
 #### From Text Completions to Functions
 ````python
 user_question = "I need the top 2 products where the price is less than 2.00"
@@ -145,7 +146,6 @@ response = client.chat.completions.create(
     model = "gpt-3.5-turbo-0613", messages=message, functions=functions
 )
 print(response)
-````
 
 ChatCompletion(
 id='chatcmpl-8UjIvHWfrWhml100V6vZ9zfC3lYqH', 
@@ -163,3 +163,5 @@ object='chat.completion',
 system_fingerprint=None, 
 usage=CompletionUsage(completion_tokens=32, prompt_tokens=71, total_tokens=103)
 )
+````
+***
