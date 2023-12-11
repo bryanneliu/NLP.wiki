@@ -61,6 +61,7 @@ Adjusting this parameter allows users to control how much the model penalizes th
 
 ## OpenAI API and Apps
 https://github.com/openai/openai-python
+https://platform.openai.com/docs/api-reference/
 
 * %pip install openai
 * %pip install openai --upgrade
