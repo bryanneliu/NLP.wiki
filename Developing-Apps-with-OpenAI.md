@@ -112,3 +112,54 @@ When using the OpenAI API for chat-based interactions, you need to provide the c
 #### Input Options for the Chat Completion Endpoint
 #### Output Result Format for the Chat Completion Endpoint
 #### From Text Completions to Functions
+````python
+user_question = "I need the top 2 products where the price is less than 2.00"
+message = [{"role": "user", "content": user_question}]
+
+def find_product(sql_query):
+    results = [
+        {"name":"pen", "color":"blue", "price":1.99},
+        {"name":"pen", "color":"red", "price":1.78},
+        {"name":"pen", "color":"red", "price":2.78},
+        {"name":"pen", "color":"red", "price":11.78},
+    ]
+
+
+functions = [
+    {
+        "name": "find_product",
+        "description": "Returns the top products from a SQL query",
+        "parameters": {
+            "type": "object",
+            "properties": {
+                "sql_query": {
+                    "type": "string",
+                    "description": "A SQL query",
+                }
+            }
+        }
+    }
+]
+
+response = client.chat.completions.create(
+    model = "gpt-3.5-turbo-0613", messages=message, functions=functions
+)
+print(response)
+````
+
+ChatCompletion(
+id='chatcmpl-8UjIvHWfrWhml100V6vZ9zfC3lYqH', 
+choices=[
+    Choice(
+        finish_reason='function_call', 
+        index=0, 
+        message=ChatCompletionMessage(
+            content=None, 
+            role='assistant', 
+            function_call=FunctionCall(arguments='{\n  "sql_query": "SELECT * FROM products WHERE price < 2.00 ORDER BY price LIMIT 2"\n}', name='find_product'), tool_calls=None))], 
+created=1702334681, 
+model='gpt-3.5-turbo-0613', 
+object='chat.completion', 
+system_fingerprint=None, 
+usage=CompletionUsage(completion_tokens=32, prompt_tokens=71, total_tokens=103)
+)
