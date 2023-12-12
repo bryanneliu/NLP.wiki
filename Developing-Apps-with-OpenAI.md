@@ -113,12 +113,11 @@ When using the OpenAI API for chat-based interactions, you need to provide the c
 #### Output Result Format for the Chat Completion Endpoint
 ***
 #### From Text Completions to Functions
+# NLP query -> SQL query
+# Use SQL to query a database -> results
+# Generate NLP results based on above results
 ````python
-**# NLP query -> SQL query**
-**# Use SQL to query a database -> results**
-**# Generate NLP results based on above results**
-
-**# NLP query -> SQL query**
+# NLP query -> SQL query
 functions = [
     {
         "name": "find_product",
@@ -143,10 +142,10 @@ response = client.chat.completions.create(
 )
 response_message = response.choices[0].message
 print(response_message)
-**messages.append(response_message)**
+messages.append(response_message)
 # ChatCompletionMessage(content=None, role='assistant', function_call=FunctionCall(arguments='{\n  "sql_query": "SELECT * FROM products WHERE price < 2.00 ORDER BY price ASC LIMIT 3"\n}', name='find_product'), tool_calls=None)
 
-**# Use SQL to query a database -> results**
+# Use SQL to query a database -> results
 def find_product(sql_query):
     # Execute sql_query to get results. results below is a fake result.
     results = [
@@ -163,7 +162,7 @@ products = find_product(sql_query)
 print(products)
 # [{'name': 'pen', 'color': 'blue', 'price': 1.99}, {'name': 'pen', 'color': 'red', 'price': 1.78}, {'name': 'pen', 'color': 'orange', 'price': 1.78}]
 
-**# Generate NLP results based on above results**
+# Generate NLP results based on above results
 messages.append(
     {"role":"function", "name":"find_product", "content":json.dumps(products)}
 )
