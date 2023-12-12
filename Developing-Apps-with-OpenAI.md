@@ -114,18 +114,11 @@ When using the OpenAI API for chat-based interactions, you need to provide the c
 ***
 #### From Text Completions to Functions
 ````python
-user_question = "I need the top 2 products where the price is less than 2.00"
-message = [{"role": "user", "content": user_question}]
+**# NLP query -> SQL query**
+**# Use SQL to query a database -> results**
+**# Generate NLP results based on above results**
 
-def find_product(sql_query):
-    results = [
-        {"name":"pen", "color":"blue", "price":1.99},
-        {"name":"pen", "color":"red", "price":1.78},
-        {"name":"pen", "color":"red", "price":2.78},
-        {"name":"pen", "color":"red", "price":11.78},
-    ]
-
-
+**# NLP query -> SQL query**
 functions = [
     {
         "name": "find_product",
@@ -137,31 +130,47 @@ functions = [
                     "type": "string",
                     "description": "A SQL query",
                 }
-            }
+            },
+            "required": ["sql_query"],
         }
     }
 ]
 
+user_question = "I need the top 3 products where the price is less than 2.00"
+messages = [{"role": "user", "content": user_question}]
 response = client.chat.completions.create(
-    model = "gpt-3.5-turbo-0613", messages=message, functions=functions
+    model = "gpt-3.5-turbo-0613", messages=messages, functions=functions
 )
-print(response)
+response_message = response.choices[0].message
+print(response_message)
+**messages.append(response_message)**
+# ChatCompletionMessage(content=None, role='assistant', function_call=FunctionCall(arguments='{\n  "sql_query": "SELECT * FROM products WHERE price < 2.00 ORDER BY price ASC LIMIT 3"\n}', name='find_product'), tool_calls=None)
 
-ChatCompletion(
-id='chatcmpl-8UjIvHWfrWhml100V6vZ9zfC3lYqH', 
-choices=[
-    Choice(
-        finish_reason='function_call', 
-        index=0, 
-        message=ChatCompletionMessage(
-            content=None, 
-            role='assistant', 
-            function_call=FunctionCall(arguments='{\n  "sql_query": "SELECT * FROM products WHERE price < 2.00 ORDER BY price LIMIT 2"\n}', name='find_product'), tool_calls=None))], 
-created=1702334681, 
-model='gpt-3.5-turbo-0613', 
-object='chat.completion', 
-system_fingerprint=None, 
-usage=CompletionUsage(completion_tokens=32, prompt_tokens=71, total_tokens=103)
+**# Use SQL to query a database -> results**
+def find_product(sql_query):
+    # Execute sql_query to get results. results below is a fake result.
+    results = [
+        {"name":"pen", "color":"blue", "price":1.99},
+        {"name":"pen", "color":"red", "price":1.78},
+        {"name":"pen", "color":"orange", "price":1.78},
+    ]
+    return results
+
+import json
+function_args = response_message.function_call.arguments
+sql_query = json.loads(function_args)
+products = find_product(sql_query)
+print(products)
+# [{'name': 'pen', 'color': 'blue', 'price': 1.99}, {'name': 'pen', 'color': 'red', 'price': 1.78}, {'name': 'pen', 'color': 'orange', 'price': 1.78}]
+
+**# Generate NLP results based on above results**
+messages.append(
+    {"role":"function", "name":"find_product", "content":json.dumps(products)}
 )
+response = client.chat.completions.create(
+    model = "gpt-3.5-turbo-0613", messages=messages, functions=functions
+)
+print(response.choices[0].message)
+# ChatCompletionMessage(content='The top 3 products where the price is less than $2.00 are:\n\n1. Pen (Blue) - $1.99\n2. Pen (Red) - $1.78\n3. Pen (Orange) - $1.78', role='assistant', function_call=None, tool_calls=None)
 ````
 ***
