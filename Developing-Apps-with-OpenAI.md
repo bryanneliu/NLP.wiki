@@ -113,9 +113,9 @@ When using the OpenAI API for chat-based interactions, you need to provide the c
 #### Output Result Format for the Chat Completion Endpoint
 ***
 #### From Text Completions to Functions
-# NLP query -> SQL query
-# Use SQL to query a database -> results
-# Generate NLP results based on above results
+1. NLP query -> SQL query
+2. Use SQL to query a database -> results
+3. Generate NLP results based on above results
 ````python
 # NLP query -> SQL query
 functions = [
@@ -142,7 +142,7 @@ response = client.chat.completions.create(
 )
 response_message = response.choices[0].message
 print(response_message)
-messages.append(response_message)
+messages.append(response_message) # response_message is a ChatCompletionMessage object, append it to messages.
 # ChatCompletionMessage(content=None, role='assistant', function_call=FunctionCall(arguments='{\n  "sql_query": "SELECT * FROM products WHERE price < 2.00 ORDER BY price ASC LIMIT 3"\n}', name='find_product'), tool_calls=None)
 
 # Use SQL to query a database -> results
