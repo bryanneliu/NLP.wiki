@@ -113,7 +113,7 @@ When using the OpenAI API for chat-based interactions, you need to provide the c
 #### Output Result Format for the Chat Completion Endpoint
 ***
 #### From Text Completions to Functions
-##### function
+##### Function
 * name: String (required)
 * description: String
 * parameters: Object - described in a JSON schema
