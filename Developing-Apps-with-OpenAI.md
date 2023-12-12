@@ -113,6 +113,13 @@ When using the OpenAI API for chat-based interactions, you need to provide the c
 #### Output Result Format for the Chat Completion Endpoint
 ***
 #### From Text Completions to Functions
+##### function
+* name: String (required)
+* description: String
+* parameters: Object - described in a JSON schema
+
+##### Code example
+Instead of creating a completed prompt to ensure that the model answers in a specific format. You can use a function definition to convert natural language into API calls or SQL queries.
 1. NLP query -> SQL query
 2. Use SQL to query a database -> results
 3. Generate NLP results based on above results
