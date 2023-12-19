@@ -26,6 +26,12 @@ Efficient for approximate nearest neighbor search in high-dimensional spaces.
 
 **Choosing the Right Index**: Dataset Size, Dimensionality, Search Precision, Memory Constraints.
 
+**Parameters**
+In functions like index.search, you may encounter parameters: 
+* xb for the database vectors (training or indexed vectors)
+* xq for the query vectors
+* yb for a batch of query vectors
+
 ## FAISS Practice
 PySpark Notebook: %pip install faiss-cpu
 
