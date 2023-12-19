@@ -4,7 +4,7 @@
 * https://faiss.ai/
 
 ## FAISS Tutorial
-Faiss supports various search methods, including IndexFlat, IndexIVF, IndexLSH.
+Faiss supports various search methods, including IndexFlat, IndexIVF, IndexLSH, IndexIVFPQ, IndexHNSW
 * IndexFlat: Simplest index structure. Performs exhaustive [ɪɡˈzɔːstɪv] (彻底的，详尽的) search over the entire dataset
   > **Use Cases**: Suitable for small to medium-sized datasets. When memory is limited and a full dataset can fit in memory.
   > **Exhaustive search**: Comparing a query vector to every vector in a dataset and selecting the one(s) with the closest similarity or distance.
