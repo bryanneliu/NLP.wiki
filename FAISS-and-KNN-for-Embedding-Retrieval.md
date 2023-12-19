@@ -4,11 +4,11 @@
 * https://faiss.ai/
 
 ## FAISS Tutorial
-Calculation of distances and similarities:
+**Calculation of distances and similarities**:
 * Common distance metrics include L2 (Euclidean distance), L1 (Manhattan distance), and inner product distance.
 * Inner product is a measure of similarity
 
-FAISS supports various search methods, including IndexFlat, IndexIVF, IndexLSH, IndexIVFPQ, IndexHNSW
+**FAISS supports various search methods, including IndexFlat, IndexIVF, IndexLSH, IndexIVFPQ, IndexHNSW**:
 * IndexFlat: Simplest index structure. Performs exhaustive [ɪɡˈzɔːstɪv] (彻底的，详尽的) search over the entire dataset
   > **Use Cases**: Suitable for small to medium-sized datasets. When memory is limited and a full dataset can fit in memory.
   > **Exhaustive search**: Comparing a query vector to every vector in a dataset and selecting the one(s) with the closest similarity or distance.
