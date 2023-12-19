@@ -7,6 +7,8 @@
 **Calculation of distances and similarities**:
 * Common distance metrics include L2 (Euclidean distance), L1 (Manhattan distance), and inner product distance.
 * Inner product is a measure of similarity
+index = faiss.IndexFlatL2(3)  # 3-dimensional vectors
+index_ip = faiss.IndexFlatIP(3)  # Index for inner product similarity
 
 **FAISS supports various search methods, including IndexFlat, IndexIVF, IndexLSH, IndexIVFPQ, IndexHNSW**:
 * IndexFlat: Simplest index structure. Performs exhaustive [ɪɡˈzɔːstɪv] (彻底的，详尽的) search over the entire dataset
