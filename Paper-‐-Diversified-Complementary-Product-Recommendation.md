@@ -6,4 +6,6 @@ In this example, transfer metric learning enables the P-Companion system to leve
 Behavior-based Product Graph (BPG):
 * co-purchase Bcp, co-view Bcv and purchase-afterview Bpv.
 * Products as “nodes”, product types and other catalog features as “node attributes”, and pairwise item relationships as “edges”.
+* Bcp − (Bpv ∪ Bcv)
 
+P-Companion is a hierarchical multi-task learning framework, which enables the joint prediction of both complementary product types and complementary product items associated with each predicted product types.
